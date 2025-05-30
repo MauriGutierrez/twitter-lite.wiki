@@ -4,19 +4,19 @@ This project implements a Twitter-like backend using Clean Architecture principl
 ![Twitter-lite](https://github.com/user-attachments/assets/1b09c710-fa35-4da1-993d-3c769f34bab9)
 
 HTTP Handlers:
-* Technologies /tech used: net/http, gorilla/mux
+* Technologies/Tools Used: net/http, gorilla/mux
 * Responsibilities: Parse/validate HTTP requests, call services
 
 Use Cases:
-* Technologies /tools used: Plain Go structs
+* Technologies/Tools Used: Plain Go structs
 * Responsibilities: Business logic: post, like, follow, timeline
 
 Repositories:
-* Technologies /tools used: In-memory maps(with mutual exclusion to avoid race conditions)
+* Technologies/Tools Used: In-memory maps(with mutexes for safe concurrency)
 * Responsibilities: Data persistence and retrieval
 
 Domain Entities:
-* Technologies /tools used: Plain Go structs
+* Technologies/Tools Used: Plain Go structs
 * Responsibilities: Users, Tweets, validation logic
 
 Health Check:
@@ -24,11 +24,11 @@ Health Check:
 * Responsibilities: Exposes app/env info for monitoring
 
 Logging
-* Technologies /tools used: Uber zap
+* Technologies/Tools Used: Uber zap
 * Responsibilities: App-level warnings/errors (where used)
 
 Testing
-* Technologies /tools used: Go’s testing, testify, mock functions
+* Technologies/Tools Used: Go’s testing, testify, mock functions
 * Responsibilities: Unit and integration tests
 
 Data Flow:
@@ -40,7 +40,9 @@ Data Flow:
 
 **Health Handler** exposes /health with basic environment/app info.
 
-### Proyect file directory layout
+**Testing**: All use cases and repositories are covered by automated unit and integration tests.
+
+### Project Directory Layout
 
 cmd/api/main.go          # Entry point
 
@@ -52,4 +54,4 @@ internal/usecase/        # Services: create user, post tweet, timeline, etc.
 
 internal/platform/       # Logger, http helpers, repository impls (memory/postgres)
 
-tests/                   # Unit and integration tests
+tests/                   # Unit and integration tests 
