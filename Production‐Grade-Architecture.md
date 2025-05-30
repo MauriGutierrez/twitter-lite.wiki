@@ -44,6 +44,8 @@ If this system were to be deployed in a real-world, production environment suppo
 * Technology / Service: Docker, Kubernetes
 * Justification: Portability, autoscaling, CI/CD
 
+![Twitter-Prod](https://github.com/user-attachments/assets/307adc53-0b6c-46bd-8740-fa621a52fba1)
+
 ### Key Decisions & Why
 
 **Clean Architecture** keeps code modular and testable—business logic does not depend on infrastructure.
